@@ -27,6 +27,15 @@
     "Grade": "U14"
   },
   {
+    "Date": "05/12/2026",
+    "Opposition": "Midleton RFC",
+    "Referee": "TBC (Pending)",
+    "Competition": "Boys Clubs U18.5 Munster Cup Group 1",
+    "Ground": "Woodleigh Park",
+    "Loc": "Home",
+    "Grade": "U18.5"
+  },
+  {
     "Date": "06/12/2026",
     "Opposition": "Garryowen FC 2nd XV",
     "Referee": "TBC (Pending)",
@@ -34,6 +43,15 @@
     "Ground": "Woodleigh Park",
     "Loc": "Home",
     "Grade": "J1"
+  },
+  {
+    "Date": "12/12/2026",
+    "Opposition": "Clonakilty RFC",
+    "Referee": "TBC (Pending)",
+    "Competition": "Boys Clubs U18.5 Munster Cup Group 1",
+    "Ground": "The Vale",
+    "Loc": "Away",
+    "Grade": "U18.5"
   },
   {
     "Date": "12/12/2026",
@@ -72,6 +90,15 @@
     "Grade": "J2"
   },
   {
+    "Date": "09/01/2027",
+    "Opposition": "Cashel RFC",
+    "Referee": "TBC (Pending)",
+    "Competition": "Boys Clubs U18.5 Munster Cup Group 1",
+    "Ground": "Cashel",
+    "Loc": "Away",
+    "Grade": "U18.5"
+  },
+  {
     "Date": "10/01/2027",
     "Opposition": "University College Cork Rugby 2nd XV",
     "Referee": "TBC (Pending)",
@@ -88,6 +115,15 @@
     "Ground": "Woodleigh Park",
     "Loc": "Home",
     "Grade": "U21"
+  },
+  {
+    "Date": "16/01/2027",
+    "Opposition": "Desmond Rugby",
+    "Referee": "TBC (Pending)",
+    "Competition": "Boys Clubs U18.5 Munster Cup Group 1",
+    "Ground": "Newcastle West",
+    "Loc": "Away",
+    "Grade": "U18.5"
   },
   {
     "Date": "17/01/2027",
@@ -126,6 +162,15 @@
     "Grade": "U14"
   },
   {
+    "Date": "30/01/2027",
+    "Opposition": "Touring Team",
+    "Referee": "TBC (Pending)",
+    "Competition": "Boys Clubs U18.5 Munster Cup Group 1",
+    "Ground": "Woodleigh Park",
+    "Loc": "Home",
+    "Grade": "U18.5"
+  },
+  {
     "Date": "05/02/2027",
     "Opposition": "University College Cork Rugby 3rd XV",
     "Referee": "TBC (Pending)",
@@ -133,6 +178,15 @@
     "Ground": "Mardyke",
     "Loc": "Away",
     "Grade": "J2"
+  },
+  {
+    "Date": "06/02/2027",
+    "Opposition": "Old Christians RFC",
+    "Referee": "TBC (Pending)",
+    "Competition": "Boys Clubs U18.5 Munster Cup Group 1",
+    "Ground": "Woodleigh Park",
+    "Loc": "Home",
+    "Grade": "U18.5"
   },
   {
     "Date": "06/02/2027",
