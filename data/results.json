@@ -1,5 +1,25 @@
 [
   {
+    "Date": "29/11/2026",
+    "Competition": "Munster Senior Clubs League Division 1",
+    "Result": "Win",
+    "Loc": "Away",
+    "Opposition": "Shannon RFC 2nd XV",
+    "Grade": "J1",
+    "Score": "14:19",
+    "Referee": "Brían Bennett"
+  },
+  {
+    "Date": "29/11/2026",
+    "Competition": "Boys Clubs U16 South Munster League Group 4",
+    "Result": "Loss",
+    "Loc": "Home",
+    "Opposition": "Midleton RFC",
+    "Grade": "U16",
+    "Score": "12:36",
+    "Referee": "Declan Woulfe"
+  },
+  {
     "Date": "27/11/2026",
     "Competition": "South - Junior 2 League",
     "Result": "Win",
@@ -8,6 +28,16 @@
     "Grade": "J2",
     "Score": "21:0",
     "Referee": "Damien Power"
+  },
+  {
+    "Date": "27/11/2026",
+    "Competition": "Boys Clubs U13 Friendly",
+    "Result": "Loss",
+    "Loc": "Home",
+    "Opposition": "Cork Constitution FC",
+    "Grade": "U13",
+    "Score": "12:35",
+    "Referee": "TBC (Pending)"
   },
   {
     "Date": "25/11/2026",
