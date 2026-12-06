@@ -1,5 +1,15 @@
 [
   {
+    "Date": "05/12/2026",
+    "Competition": "Boys Clubs U18.5 Munster Cup Group 1",
+    "Result": "Loss",
+    "Loc": "Home",
+    "Opposition": "Midleton RFC",
+    "Grade": "U18.5",
+    "Score": "10:26",
+    "Referee": "Fionnuala Fay"
+  },
+  {
     "Date": "04/12/2026",
     "Competition": "South - Junior 2 League",
     "Result": "Win",
@@ -297,26 +307,6 @@
     "Opposition": "Muskerry RFC",
     "Grade": "U14",
     "Score": "45:36",
-    "Referee": "TBC (Pending)"
-  },
-  {
-    "Date": "10/10/2026",
-    "Competition": "Boys Clubs U18.5 Munster Conference 6",
-    "Result": "Loss",
-    "Loc": "Away",
-    "Opposition": "Cobh Pirates RFC",
-    "Grade": "U18.5",
-    "Score": "24:7",
-    "Referee": "Conor McAlonan"
-  },
-  {
-    "Date": "10/10/2026",
-    "Competition": "Boys Clubs U14 South Munster Dev 2014 Group 2 NC",
-    "Result": "Loss",
-    "Loc": "Away",
-    "Opposition": "Crosshaven RFC",
-    "Grade": "U14",
-    "Score": "25:5",
     "Referee": "TBC (Pending)"
   }
 ]
