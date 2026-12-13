@@ -30,26 +30,6 @@
     "Score": "57:29"
   },
   {
-    "Date": "17/10/2026",
-    "Competition": "U21 Donal Walsh Trophy",
-    "Result": "Win",
-    "Loc": "Home",
-    "Opposition": "Young Munster RFC",
-    "Grade": "U21",
-    "Score": "69:12",
-    "Referee": "Brendan O'Connor"
-  },
-  {
-    "Date": "18/10/2026",
-    "Competition": "Boys Clubs U14 South Munster Dev 2014 Group 2 NC",
-    "Result": "Loss",
-    "Loc": "Away",
-    "Opposition": "Ballincollig RFC",
-    "Grade": "U14",
-    "Score": "20:7",
-    "Referee": "Charlotte McCabe"
-  },
-  {
     "Date": "21/10/2026",
     "Competition": "Boys Clubs U16 Munster Conference 7",
     "Result": "Loss",
@@ -358,5 +338,15 @@
     "Grade": "U16",
     "Score": "5:24",
     "Referee": "Conor McAlonan"
+  },
+  {
+    "Date": "12/12/2026",
+    "Competition": "Boys Clubs U18.5 Munster Cup Group 1",
+    "Result": "Loss",
+    "Loc": "Away",
+    "Opposition": "Clonakilty RFC",
+    "Grade": "U18.5",
+    "Score": "31:0",
+    "Referee": "Justin Colgan"
   }
 ]
