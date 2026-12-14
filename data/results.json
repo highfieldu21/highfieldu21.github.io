@@ -1,5 +1,25 @@
 [
   {
+    "Date": "13/12/2026",
+    "Competition": "Munster Senior Clubs League Division 1",
+    "Result": "Draw",
+    "Loc": "Home",
+    "Opposition": "Garryowen FC 2nd XV",
+    "Grade": "J1",
+    "Score": "19:19",
+    "Referee": "Cillian Pegley"
+  },
+  {
+    "Date": "13/12/2026",
+    "Competition": "Boys Clubs U14 South Munster League Group 2",
+    "Result": "Loss",
+    "Loc": "Home",
+    "Opposition": "Mallow RFC",
+    "Grade": "U14",
+    "Score": "12:42",
+    "Referee": "TBC (Pending)"
+  },
+  {
     "Date": "12/12/2026",
     "Competition": "Boys Clubs U18.5 Munster Cup Group 1",
     "Result": "Loss",
@@ -278,15 +298,5 @@
     "Grade": "U14",
     "Score": "7:12",
     "Referee": "Patrick  Coakley"
-  },
-  {
-    "Date": "21/10/2026",
-    "Competition": "Boys Clubs U16 Munster Conference 7",
-    "Result": "Loss",
-    "Loc": "Away",
-    "Opposition": "Muskerry RFC",
-    "Grade": "U16",
-    "Score": "31:28",
-    "Referee": "TBC (Pending)"
   }
 ]
