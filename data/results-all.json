@@ -23,7 +23,7 @@
     "Date": "10/10/2026",
     "Competition": "Energia All-Ireland League 1B 26/27",
     "Grade": "Senior",
-    "Referee": "Tomas OSullivan",
+    "Referee": "Tomas O'Sullivan",
     "Opposition": "Dublin University FC",
     "Loc": "Home",
     "Result": "Win",
@@ -38,26 +38,6 @@
     "Loc": "Away",
     "Result": "Win",
     "Score": "15:17"
-  },
-  {
-    "Date": "28/10/2026",
-    "Competition": "U21 Donal Walsh Trophy",
-    "Result": "Loss",
-    "Loc": "Away",
-    "Opposition": "Garryowen FC",
-    "Grade": "U21",
-    "Score": "55:20",
-    "Referee": "Cillian Pegley"
-  },
-  {
-    "Date": "28/10/2026",
-    "Competition": "Boys Clubs U16 Munster Conference 7",
-    "Result": "Loss",
-    "Loc": "Away",
-    "Opposition": "Crosshaven/Cork Con",
-    "Grade": "U16",
-    "Score": "38:27",
-    "Referee": "Niall Higgins"
   },
   {
     "Date": "30/10/2026",
@@ -300,6 +280,16 @@
     "Referee": "Fionnuala Fay"
   },
   {
+    "Date": "05/12/2026",
+    "Competition": "Energia All-Ireland League 1B 26/27",
+    "Grade": "Senior",
+    "Referee": "",
+    "Opposition": "Garryowen FC",
+    "Loc": "Away",
+    "Result": "Loss",
+    "Score": "17:14"
+  },
+  {
     "Date": "06/12/2026",
     "Competition": "Boys Clubs U16 Munster Plate Group 3",
     "Result": "Loss",
@@ -318,6 +308,16 @@
     "Grade": "U18.5",
     "Score": "31:0",
     "Referee": "Justin Colgan"
+  },
+  {
+    "Date": "12/12/2026",
+    "Competition": "Energia All-Ireland League 1B 26/27",
+    "Grade": "Senior",
+    "Referee": "Christopher Lough",
+    "Opposition": "Naas RFC",
+    "Loc": "Home",
+    "Result": "Loss",
+    "Score": "7:36"
   },
   {
     "Date": "13/12/2026",
@@ -348,5 +348,25 @@
     "Grade": "U18.5",
     "Score": "0:0",
     "Referee": "Damien Power"
+  },
+  {
+    "Date": "19/12/2026",
+    "Competition": "Boys Clubs U14 South Munster League Group 2",
+    "Result": "Loss",
+    "Loc": "Away",
+    "Opposition": "Clonakilty RFC Green",
+    "Grade": "U14",
+    "Score": "26:17",
+    "Referee": "TBC (Pending)"
+  },
+  {
+    "Date": "19/12/2026",
+    "Competition": "Energia All-Ireland League 1B 26/27",
+    "Grade": "Senior",
+    "Referee": "Andrew Cole",
+    "Opposition": "University College Cork Rugby",
+    "Loc": "Home",
+    "Result": "Win",
+    "Score": "28:23"
   }
 ]

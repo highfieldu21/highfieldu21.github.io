@@ -1,14 +1,5 @@
 [
   {
-    "Date": "19/12/2026",
-    "Opposition": "Clonakilty RFC Green",
-    "Referee": "TBC (Pending)",
-    "Competition": "Boys Clubs U14 South Munster League Group 2",
-    "Ground": "The Vale",
-    "Loc": "Away",
-    "Grade": "U14"
-  },
-  {
     "Date": "08/01/2027",
     "Opposition": "Dolphin RFC 3rd XV",
     "Referee": "TBC (Pending)",
@@ -36,6 +27,15 @@
     "Grade": "U16"
   },
   {
+    "Date": "09/01/2027",
+    "Opposition": "Crosshaven RFC",
+    "Referee": "TBC (Pending)",
+    "Competition": "Boys Clubs U14 South Munster League Cup",
+    "Ground": "Woodleigh Park",
+    "Loc": "Home",
+    "Grade": "U14"
+  },
+  {
     "Date": "10/01/2027",
     "Opposition": "University College Cork Rugby 2nd XV",
     "Referee": "Garrett McCabe",
@@ -61,6 +61,15 @@
     "Ground": "Newcastle West",
     "Loc": "Away",
     "Grade": "U18.5"
+  },
+  {
+    "Date": "16/01/2027",
+    "Opposition": "Midleton RFC",
+    "Referee": "TBC (Pending)",
+    "Competition": "Boys Clubs U14 South Munster League Cup",
+    "Ground": "Towns Park",
+    "Loc": "Away",
+    "Grade": "U14"
   },
   {
     "Date": "17/01/2027",
@@ -126,6 +135,15 @@
     "Grade": "U16"
   },
   {
+    "Date": "30/01/2027",
+    "Opposition": "Clonakilty RFC Red",
+    "Referee": "TBC (Pending)",
+    "Competition": "Boys Clubs U14 South Munster League Cup",
+    "Ground": "Woodleigh Park",
+    "Loc": "Home",
+    "Grade": "U14"
+  },
+  {
     "Date": "05/02/2027",
     "Opposition": "University College Cork Rugby 3rd XV",
     "Referee": "TBC (Pending)",
@@ -171,6 +189,15 @@
     "Grade": "U16"
   },
   {
+    "Date": "13/02/2027",
+    "Opposition": "Mallow RFC",
+    "Referee": "TBC (Pending)",
+    "Competition": "Boys Clubs U14 South Munster League Cup",
+    "Ground": "Mallow",
+    "Loc": "Away",
+    "Grade": "U14"
+  },
+  {
     "Date": "19/02/2027",
     "Opposition": "Kinsale RFC 2nd XV",
     "Referee": "TBC (Pending)",
@@ -181,9 +208,36 @@
   },
   {
     "Date": "20/02/2027",
+    "Opposition": "Bandon RFC",
+    "Referee": "TBC (Pending)",
+    "Competition": "Boys Clubs U14 South Munster League Cup",
+    "Ground": "Bandon",
+    "Loc": "Away",
+    "Grade": "U14"
+  },
+  {
+    "Date": "20/02/2027",
     "Opposition": "Cork Constitution FC White",
     "Referee": "TBC (Pending)",
     "Competition": "Boys Clubs U14 South Munster Dev 2014 Group 2 NC",
+    "Ground": "Woodleigh Park",
+    "Loc": "Home",
+    "Grade": "U14"
+  },
+  {
+    "Date": "06/03/2027",
+    "Opposition": "Bantry Bay RFC",
+    "Referee": "TBC (Pending)",
+    "Competition": "Boys Clubs U14 South Munster League Cup",
+    "Ground": "Woodleigh Park",
+    "Loc": "Home",
+    "Grade": "U14"
+  },
+  {
+    "Date": "20/03/2027",
+    "Opposition": "Old Christians RFC",
+    "Referee": "TBC (Pending)",
+    "Competition": "Boys Clubs U14 South Munster League Cup",
     "Ground": "Woodleigh Park",
     "Loc": "Home",
     "Grade": "U14"

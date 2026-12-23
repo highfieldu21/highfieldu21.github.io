@@ -1,41 +1,5 @@
 [
   {
-    "Date": "05/12/2026",
-    "Opposition": "Garryowen FC",
-    "Referee": "",
-    "Competition": "Energia All-Ireland League 1B 26/27",
-    "Ground": "Dooradoyle",
-    "Loc": "Away",
-    "Grade": "Senior"
-  },
-  {
-    "Date": "12/12/2026",
-    "Opposition": "Naas RFC",
-    "Referee": "Christopher Lough",
-    "Competition": "Energia All-Ireland League 1B 26/27",
-    "Ground": "Woodleigh Park",
-    "Loc": "Home",
-    "Grade": "Senior"
-  },
-  {
-    "Date": "19/12/2026",
-    "Opposition": "Clonakilty RFC Green",
-    "Referee": "TBC (Pending)",
-    "Competition": "Boys Clubs U14 South Munster League Group 2",
-    "Ground": "The Vale",
-    "Loc": "Away",
-    "Grade": "U14"
-  },
-  {
-    "Date": "19/12/2026",
-    "Opposition": "University College Cork Rugby",
-    "Referee": "Andrew Cole",
-    "Competition": "Energia All-Ireland League 1B 26/27",
-    "Ground": "Woodleigh Park",
-    "Loc": "Home",
-    "Grade": "Senior"
-  },
-  {
     "Date": "08/01/2027",
     "Opposition": "Dolphin RFC 3rd XV",
     "Referee": "TBC (Pending)",
@@ -64,8 +28,17 @@
   },
   {
     "Date": "09/01/2027",
+    "Opposition": "Crosshaven RFC",
+    "Referee": "TBC (Pending)",
+    "Competition": "Boys Clubs U14 South Munster League Cup",
+    "Ground": "Woodleigh Park",
+    "Loc": "Home",
+    "Grade": "U14"
+  },
+  {
+    "Date": "09/01/2027",
     "Opposition": "Naas RFC",
-    "Referee": "",
+    "Referee": "Ross Whitfield",
     "Competition": "Energia All-Ireland League 1B 26/27",
     "Ground": "Forenaughts",
     "Loc": "Away",
@@ -100,8 +73,17 @@
   },
   {
     "Date": "16/01/2027",
+    "Opposition": "Midleton RFC",
+    "Referee": "TBC (Pending)",
+    "Competition": "Boys Clubs U14 South Munster League Cup",
+    "Ground": "Towns Park",
+    "Loc": "Away",
+    "Grade": "U14"
+  },
+  {
+    "Date": "16/01/2027",
     "Opposition": "Garryowen FC",
-    "Referee": "",
+    "Referee": "Rob McGreer",
     "Competition": "Energia All-Ireland League 1B 26/27",
     "Ground": "Woodleigh Park",
     "Loc": "Home",
@@ -172,6 +154,15 @@
   },
   {
     "Date": "30/01/2027",
+    "Opposition": "Clonakilty RFC Red",
+    "Referee": "TBC (Pending)",
+    "Competition": "Boys Clubs U14 South Munster League Cup",
+    "Ground": "Woodleigh Park",
+    "Loc": "Home",
+    "Grade": "U14"
+  },
+  {
+    "Date": "30/01/2027",
     "Opposition": "City of Armagh RFC",
     "Referee": "",
     "Competition": "Energia All-Ireland League 1B 26/27",
@@ -209,7 +200,7 @@
   {
     "Date": "06/02/2027",
     "Opposition": "Blackrock College RFC",
-    "Referee": "",
+    "Referee": "Andrew Fogarty",
     "Competition": "Energia All-Ireland League 1B 26/27",
     "Ground": "Woodleigh Park",
     "Loc": "Home",
@@ -234,6 +225,15 @@
     "Grade": "U16"
   },
   {
+    "Date": "13/02/2027",
+    "Opposition": "Mallow RFC",
+    "Referee": "TBC (Pending)",
+    "Competition": "Boys Clubs U14 South Munster League Cup",
+    "Ground": "Mallow",
+    "Loc": "Away",
+    "Grade": "U14"
+  },
+  {
     "Date": "19/02/2027",
     "Opposition": "Kinsale RFC 2nd XV",
     "Referee": "TBC (Pending)",
@@ -241,6 +241,15 @@
     "Ground": "Woodleigh Park",
     "Loc": "Home",
     "Grade": "J2"
+  },
+  {
+    "Date": "20/02/2027",
+    "Opposition": "Bandon RFC",
+    "Referee": "TBC (Pending)",
+    "Competition": "Boys Clubs U14 South Munster League Cup",
+    "Ground": "Bandon",
+    "Loc": "Away",
+    "Grade": "U14"
   },
   {
     "Date": "20/02/2027",
@@ -262,12 +271,30 @@
   },
   {
     "Date": "06/03/2027",
+    "Opposition": "Bantry Bay RFC",
+    "Referee": "TBC (Pending)",
+    "Competition": "Boys Clubs U14 South Munster League Cup",
+    "Ground": "Woodleigh Park",
+    "Loc": "Home",
+    "Grade": "U14"
+  },
+  {
+    "Date": "06/03/2027",
     "Opposition": "MU Barnhall RFC",
     "Referee": "",
     "Competition": "Energia All-Ireland League 1B 26/27",
     "Ground": "Woodleigh Park",
     "Loc": "Home",
     "Grade": "Senior"
+  },
+  {
+    "Date": "20/03/2027",
+    "Opposition": "Old Christians RFC",
+    "Referee": "TBC (Pending)",
+    "Competition": "Boys Clubs U14 South Munster League Cup",
+    "Ground": "Woodleigh Park",
+    "Loc": "Home",
+    "Grade": "U14"
   },
   {
     "Date": "20/03/2027",
