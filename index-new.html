@@ -213,10 +213,11 @@ main.all .ha,main.all .gameresult{display:none!important}
 </main>
 
 <script>
-// Data comes from the public tables in Supabase. This key is meant to be public: it can only
+// Data comes from the read-only views in the database's "api" schema. This key is meant to be public: it can only
 // read what the database lets every visitor read. Never put a secret key in this page.
 const API = "https://bknlxwyzytqkttufspbj.supabase.co/rest/v1/";
 const KEY = "sb_publishable_jVstqJnjNbTzxQ9ACV0iXA_j9q7deRt";
+const HEADERS = { apikey: KEY, "Accept-Profile": "api" };
 const HOME_CLUB = "Highfield RFC";
 const ALL = "*";                       // value of "All clubs" in the club picker
 const PAGE = 1000;                     // the most rows Supabase returns at once
@@ -225,7 +226,7 @@ async function get(path, params){
   const rows = [];
   for (let offset = 0; ; offset += PAGE) {
     const q = new URLSearchParams({ ...params, limit: PAGE, offset });
-    const r = await fetch(`${API}${path}?${q}`, { headers: { apikey: KEY } });
+    const r = await fetch(`${API}${path}?${q}`, { headers: HEADERS });
     if (!r.ok) throw new Error(`${path}: ${r.status}`);
     const page = await r.json();
     rows.push(...page);
@@ -390,15 +391,15 @@ async function load(){
     if (club === ALL) {
       const by = { season, grade_name: `eq.${oneGrade}` };
       [m, t] = await Promise.all([
-        get("match_detail", { select: "*", ...by, order: "match_id" }),
-        get("league_table_detail", { select: "*", ...by, order: "competition_id,team_id" })]);
+        get("match", { select: "*", ...by, order: "match_id" }),
+        get("league_table", { select: "*", ...by, order: "competition_id,team_id" })]);
       m = m.map(fromMatch);
     } else {
       const by = { season, club_name: `eq.${club}` };
       [m, t] = await Promise.all([
         get("team_match", { select: "*", ...by, order: "match_id,is_home.desc" }),
-        get("league_table_detail", { select: "competition_id", ...by, order: "competition_id,team_id" })
-          .then(own => own.length ? get("league_table_detail",
+        get("league_table", { select: "competition_id", ...by, order: "competition_id,team_id" })
+          .then(own => own.length ? get("league_table",
             { select: "*", competition_id: `in.(${[...new Set(own.map(x => x.competition_id))]})`, order: "competition_id,team_id" }) : [])]);
       // Two teams of the same club playing each other come back twice: keep the home side's row
       m = markTeams(m.filter((x, i) => !i || x.match_id !== m[i - 1].match_id).map(fromTeam));
@@ -419,12 +420,12 @@ $("season").addEventListener("change", load);
 
 (async function begin(){
   try {
-    const [seasons, teams, gradeRows] = await Promise.all([
+    const [seasons, clubRows, gradeRows] = await Promise.all([
       get("season", { select: "season,is_current", order: "season.desc" }),
-      get("team", { select: "club_name", order: "team_id" }),
-      get("grade", { select: "grade_name", order: "grade_id" })]);
+      get("club", { select: "club_name", order: "club_name" }),
+      get("grade", { select: "grade_name", order: "grade_name" })]);
     $("season").innerHTML = seasons.map(s => `<option${s.is_current ? " selected" : ""}>${esc(s.season)}</option>`).join("");
-    const clubs = [...new Set(teams.map(t => t.club_name))].filter(c => c && c.trim() && c !== HOME_CLUB).sort((a, b) => a.localeCompare(b, "en"));
+    const clubs = clubRows.map(c => c.club_name).filter(c => c !== HOME_CLUB).sort((a, b) => a.localeCompare(b, "en"));
     $("club").innerHTML = `<option>${HOME_CLUB}</option><option value="${ALL}">All clubs, by grade</option><optgroup label="Other clubs">` +
       clubs.map(c => `<option>${esc(c)}</option>`).join("") + `</optgroup>`;
     allGrades = gradeRows.map(g => g.grade_name).sort(byGrade);
@@ -433,11 +434,11 @@ $("season").addEventListener("change", load);
 })();
 
 // When a match last changed in the database, shown under the page heading
-fetch(`${API}match?select=updated_at&order=updated_at.desc&limit=1`, { headers: { apikey: KEY } })
+fetch(`${API}last_change?select=changed_at`, { headers: HEADERS })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(([m]) => {
-    if (!m) return;
-    $("runtext").textContent = "Data last changed " + new Date(m.updated_at).toLocaleString("en-IE",
+    if (!m?.changed_at) return;
+    $("runtext").textContent = "Data last changed " + new Date(m.changed_at).toLocaleString("en-IE",
       { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Europe/Dublin" });
     $("runinfo").hidden = false;
   })
