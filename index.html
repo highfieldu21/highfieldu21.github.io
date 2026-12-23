@@ -355,7 +355,7 @@ function renderResults(){
   $("resRows").innerHTML = list.map(m => {
     const comp = [m.competition_name, m.side, everyClub() && m.conceded].filter(Boolean).join(" · ");
     return `<tr class="res ${m.result.charAt(0)}${m.result === "Win" ? " win" : ""}"><td class="date">${fmtDate(m.date)}</td><td class="opp">${m.title}</td>` +
-      `<td class="score">${m.home == null || m.away == null ? "–" : `${m.home}:${m.away}`}</td>` +
+      `<td class="score">${m.home == null || m.away == null ? "–" : esc(`${m.home}:${m.away}`)}</td>` +
       `<td class="gameresult">${m.result ? `<span class="gr ${m.result.toLowerCase()}">${m.result}</span>` : ""}${m.conceded ? ` (${esc(m.conceded)})` : ""}</td>` +
       `<td class="ha"><span class="loc ${m.loc.charAt(0)}">${m.loc}</span></td>` +
       `<td class="comp">${esc(comp)}</td><td class="grade"><span class="gr">${esc(m.grade_name)}</span></td></tr>`;
@@ -373,7 +373,7 @@ function renderTables(){
     `<thead><tr><th>Pos</th><th class="team">Team</th><th>P</th><th>W</th><th>L</th><th>D</th><th>PD</th><th>Points</th></tr></thead><tbody>` +
     rows.sort((a, b) => a.position - b.position).map(t =>
       `<tr class="${t.club_name === $("club").value ? "own" : ""}"><td class="pos">${esc(t.position)}</td><td class="team">${esc(nameOf(t.team_name))}</td>` +
-      `<td>${esc(t.played)}</td><td>${esc(t.won)}</td><td>${esc(t.lost)}</td><td>${esc(t.drawn)}</td><td>${signed(t.points_diff)}</td><td class="pts">${esc(t.points)}</td></tr>`).join("") +
+      `<td>${esc(t.played)}</td><td>${esc(t.won)}</td><td>${esc(t.lost)}</td><td>${esc(t.drawn)}</td><td>${esc(signed(t.points_diff))}</td><td class="pts">${esc(t.points)}</td></tr>`).join("") +
     `</tbody></table></div>`).join("");
   say("tabMsg", list.length ? plural(list.length, "table") : "No league tables to show.");
 }
