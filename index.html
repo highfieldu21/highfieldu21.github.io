@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A3D1D">
-<title>Highfield RFC</title>
+<title>Highfield RFC fixtures and results</title>
 <link rel="icon" type="image/jpeg" href="Highfield%20Crest%20160%20x%20160.jpg">
 <link rel="apple-touch-icon" href="Highfield%20Crest%20160%20x%20160.jpg">
 <style>
@@ -126,98 +126,142 @@ tr.res.W{border-left-color:#1d7a3a}tr.res.L{border-left-color:#b03a2e}tr.res.D{b
 #results td,#results .loc,#results .gr,#results .rb{font-weight:400}
 #results tr.win{background:#dff3e3}
 
-/* AIL Table: a real table on phones too (the card layout above is for fixtures and results) */
-#ail-table{display:table;width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
-#ail-table thead{display:table-header-group}
-#ail-table tbody{display:table-row-group}
-#ail-table tr{display:table-row;border:0;border-radius:0;padding:0;margin:0;background:none}
-#ail-table th,#ail-table td{display:table-cell;padding:10px 6px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle;font-weight:400}
-#ail-table th{background:var(--green);color:#fff;font-size:13px;font-weight:600}
-#ail-table th.team,#ail-table td.team{text-align:left;padding-left:10px}
-#ail-table td.pos{color:var(--muted)}
-#ail-table td.pts{font-weight:700;color:var(--green)}
-#ail-table tbody tr:last-child td{border-bottom:0}
+/* League tables: real tables on phones too (the card layout above is for fixtures and results) */
+.league{display:table;width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+.league thead{display:table-header-group}
+.league tbody{display:table-row-group}
+.league tr{display:table-row;border:0;border-radius:0;padding:0;margin:0;background:none}
+.league th,.league td{display:table-cell;padding:10px 6px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle;font-weight:400}
+.league th{background:var(--green);color:#fff;font-size:13px;font-weight:600}
+.league th.team,.league td.team{text-align:left;padding-left:10px}
+.league td.pos{color:var(--muted)}
+.league td.pts{font-weight:700;color:var(--green)}
+.league tbody tr:last-child td{border-bottom:0}
 @media (min-width:720px){
-  #ail-table{font-size:15px}
-  #ail-table th,#ail-table td{padding:11px 14px}
+  .league{font-size:15px}
+  .league th,.league td{padding:11px 14px}
 }
+.leaguebox{margin-bottom:22px}
+.leaguebox h3{margin:0 0 8px;font-size:16px;color:var(--green)}
+.league tr.own{background:#dff3e3}
+
+/* Club and season pickers, shared by all three tabs */
+.pickers{display:flex;gap:10px;margin:0 0 12px}
+.pickers label{flex:1;min-width:0;font-size:13px;color:var(--muted)}
+.pickers label.season{flex:0 0 auto}
+.pickers select{display:block;width:100%;min-height:44px;margin-top:3px;padding:0 10px;font:inherit;font-size:16px;color:var(--ink);
+  background:#fff;border:1.5px solid var(--green);border-radius:10px}
+.pickers select:focus-visible,.pill:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+td.opp .v{font-weight:400;color:var(--muted)}
+/* Win, loss and draw badges, shaped like the grade badge */
+.gr.win{background:#1d7a3a;color:#fff}
+.gr.loss{background:#b03a2e;color:#fff}
+.gr.draw{background:#f5b335;color:#3a2a00}
+/* With every club showing there is no home or away side to mark */
+main.all .ha,main.all .gameresult{display:none!important}
+@media (max-width:719.98px){
+  tr.res td.gameresult{grid-column:1;grid-row:3;font-size:14px}
+  tr.res td.grade{grid-column:2;grid-row:3}
+}
+@media (min-width:720px){.pickers label.club{flex:0 0 340px} td.date .note{display:block;font-size:13px;font-weight:400}}
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="wrap">
     <img class="crest" src="Highfield Crest 160 x 160.jpg" alt="Highfield RFC crest">
-    <p class="eyebrow"></p>
     <h1>Highfield RFC</h1>
-    <p class="herosub">Woodleigh Park</p>    
-    <h2a>Fixtures & Results</h2a>
-    <p class="runinfo" id="runinfo" hidden><span class="dot"></span><span id="runtext"></span></p>
+    <p class="herosub">Woodleigh Park</p>
+    <h2a>Fixtures &amp; Results</h2a>
+    <p class="runinfo ok" id="runinfo" hidden><span class="dot"></span><span id="runtext"></span></p>
   </div>
 </header>
 <div class="navbg">
   <nav role="tablist" aria-label="Sections">
     <button role="tab" aria-selected="true" data-tab="fixtures">Fixtures</button>
     <button role="tab" aria-selected="false" data-tab="results">Results</button>
-    <button role="tab" aria-selected="false" data-tab="ailtable">AIL Table</button>
+    <button role="tab" aria-selected="false" data-tab="tables">Tables</button>
   </nav>
 </div>
 
 <main>
+  <div class="pickers">
+    <label class="club">Club<select id="club"><option>Highfield RFC</option></select></label>
+    <label class="season">Season<select id="season"></select></label>
+  </div>
+  <div class="pills" id="pills" role="group" aria-label="Filter by grade"></div>
+
   <section id="fixtures">
     <h2>Fixtures</h2>
-    <div class="pills" id="pills" role="group" aria-label="Filter by grade (select one or more)"></div>
     <table>
-      <thead><tr><th>Date</th><th>Opposition</th><th>Grade</th><th>H/A</th><th>Ground</th><th>Competition</th><th>Referee</th></tr></thead>
+      <thead><tr><th>Date</th><th class="opp">Opposition</th><th>Grade</th><th class="ha">H/A</th><th>Ground</th><th>Competition</th><th>Referee</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
-    <p class="msg" id="msg">Loading fixtures…</p>
+    <p class="msg" id="msg" role="status">Loading fixtures…</p>
   </section>
 
   <section id="results" hidden>
     <h2>Results</h2>
-    <div class="pills" id="resPills" role="group" aria-label="Filter results by grade (select one or more)"></div>
     <table>
-      <thead><tr><th>Date</th><th>Opposition</th><th>Score</th><th>Result</th><th>H/A</th><th>Competition</th><th>Grade</th></tr></thead>
+      <thead><tr><th>Date</th><th class="opp">Opposition</th><th>Score</th><th class="gameresult">Result</th><th class="ha">H/A</th><th>Competition</th><th>Grade</th></tr></thead>
       <tbody id="resRows"></tbody>
     </table>
-    <p class="msg" id="resMsg">Loading results…</p>
+    <p class="msg" id="resMsg" role="status">Loading results…</p>
   </section>
 
-  <section id="ailtable" hidden>
-    <h2>AIL Table</h2>
-    <table id="ail-table">
-      <thead><tr><th>Pos</th><th class="team">Team</th><th>P</th><th>W</th><th>L</th><th>D</th><th>PD</th><th>Points</th></tr></thead>
-      <tbody id="ailRows"></tbody>
-    </table>
-    <p class="msg" id="ailMsg">Loading table…</p>
+  <section id="tables" hidden>
+    <h2>League tables</h2>
+    <div id="leagues"></div>
+    <p class="msg" id="tabMsg" role="status">Loading tables…</p>
   </section>
-
 </main>
 
 <script>
-// Remember the last tab and grade filters on this phone (silently skipped if storage is blocked)
+// Data comes from the read-only views in the database's "api" schema. This key is meant to be public: it can only
+// read what the database lets every visitor read. Never put a secret key in this page.
+const API = "https://bknlxwyzytqkttufspbj.supabase.co/rest/v1/";
+const KEY = "sb_publishable_jVstqJnjNbTzxQ9ACV0iXA_j9q7deRt";
+const HEADERS = { apikey: KEY, "Accept-Profile": "api" };
+const HOME_CLUB = "Highfield RFC";
+const ALL = "*";                       // value of "All clubs" in the club picker
+const PAGE = 1000;                     // the most rows Supabase returns at once
+
+async function get(path, params){
+  const rows = [];
+  for (let offset = 0; ; offset += PAGE) {
+    const q = new URLSearchParams({ ...params, limit: PAGE, offset });
+    const r = await fetch(`${API}${path}?${q}`, { headers: HEADERS });
+    if (!r.ok) throw new Error(`${path}: ${r.status}`);
+    const page = await r.json();
+    rows.push(...page);
+    if (page.length < PAGE) return rows;
+  }
+}
+
+// Remember the last tab and grade filter on this device (silently skipped if storage is blocked)
 const store = {
-  get(k){ try { return JSON.parse(localStorage.getItem("hrfc:" + k)); } catch (e) { return null; } },
-  set(k, v){ try { localStorage.setItem("hrfc:" + k, JSON.stringify(v)); } catch (e) {} }
+  get(k){ try { return JSON.parse(localStorage.getItem("hrfcdb:" + k)); } catch (e) { return null; } },
+  set(k, v){ try { localStorage.setItem("hrfcdb:" + k, JSON.stringify(v)); } catch (e) {} }
 };
-// Order of the grade filter buttons (left to right, after "All"), used on Fixtures and Results.
-// Grades not listed here follow in reverse alphabetical order (U18, U16, U14 ... then Colts etc.).
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// Order of the grade buttons. Grades not listed here follow, highest age first (U18.5, U17, U16 ...).
 const GRADE_ORDER = ["Senior", "J1", "U21", "J2"];
-const gradeKey = g => String(g ?? "").trim().toLowerCase();
-const gradeRank = g => { const i = GRADE_ORDER.findIndex(x => gradeKey(x) === gradeKey(g)); return i === -1 ? GRADE_ORDER.length : i; };
-const sortGrades = list => [...list].sort((a, b) =>
-  gradeRank(a) - gradeRank(b) || String(b).localeCompare(String(a), undefined, { numeric: true, sensitivity: "base" }));
-// Row order: by date (dir 1 = oldest first, -1 = newest first), then Grade on the same date
-// (Senior, J1, U21, J2, then the rest descending). Rows with no date go last either way.
-const byGrade = (a, b) => gradeRank(a.Grade) - gradeRank(b.Grade) ||
-  String(b.Grade ?? "").localeCompare(String(a.Grade ?? ""), undefined, { numeric: true, sensitivity: "base" });
-const byDateThenGrade = dir => (a, b) => {
-  if (!a.date || !b.date) return (!a.date) - (!b.date) || byGrade(a, b);
-  return dir * (a.date - b.date) || byGrade(a, b);
+const gradeRank = g => { const i = GRADE_ORDER.indexOf(g); return i === -1 ? GRADE_ORDER.length : i; };
+const byGrade = (a, b) => gradeRank(a) - gradeRank(b) || String(b ?? "").localeCompare(String(a ?? ""), "en", { numeric: true });
+
+const toDate = s => { if (!s) return null; const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const fmtDate = d => d ? d.toLocaleDateString("en-IE", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : "Date to be confirmed";
+const fmtTime = t => {                 // "14:30:00" -> "2:30 PM"
+  if (!t) return "";
+  const [h, m] = t.split(":").map(Number);
+  return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
 };
-// Always ask for a fresh copy of the data files: "no-cache" makes the browser check with the
-// server, and the changing ?v= value stops any cached copy along the way being reused.
-const fresh = path => fetch(`${path}?v=${Date.now()}`, { cache: "no-cache" });
+const nameOf = n => String(n ?? "").trim() || "To be confirmed";
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+// Tabs
 const tabs = document.querySelectorAll("nav button");
 function show(id){
   tabs.forEach(b => b.setAttribute("aria-selected", b.dataset.tab === id));
@@ -227,178 +271,182 @@ function show(id){
   window.scrollTo(0, 0);
 }
 tabs.forEach(b => b.addEventListener("click", () => show(b.dataset.tab)));
-const start = location.hash.slice(1) || store.get("tab");
-if (start && document.querySelector(`nav [data-tab="${start}"]`)) show(start);   // otherwise Fixtures is already showing
+const start = location.hash.slice(1).replace("ailtable", "tables") || store.get("tab");   // #ailtable is the old page's link
+if ([...tabs].some(b => b.dataset.tab === start)) show(start);   // otherwise Fixtures is already showing
 
-let fixtures = [], selected = new Set();  // empty set = show all grades
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const toDate = s => { const [d,m,y] = s.split("/").map(Number); return new Date(y, m-1, d); };
-const locKey = v => String(v ?? "").trim().charAt(0).toUpperCase();   // "Home"/"H" -> H, "Away"/"A" -> A
-const fmt = d => d.toLocaleDateString("en-IE", {weekday:"short", day:"numeric", month:"short", year:"numeric"});
+let allGrades = [], matches = [], leagues = [];
+let picked = new Set(store.get("grades") || []);   // grades chosen for one club; empty = all
+let oneGrade = "Senior";                           // the grade shown for "All clubs"
+const everyClub = () => $("club").value === ALL;
 
-function renderList(){
-  const today = new Date(); today.setHours(0,0,0,0);
-  const list = fixtures.filter(f => selected.size === 0 || selected.has(f.Grade));
-  const nextIdx = list.findIndex(f => f.date >= today);
-  document.getElementById("rows").innerHTML = list.map((f,i) => {
-    const cls = [locKey(f.Loc) === "A" ? "away" : "", f.date < today ? "past" : (i === nextIdx ? "next" : "")].join(" ");
-    return `<tr class="${cls}"><td class="date">${fmt(f.date)}</td><td class="opp">${esc(f.Opposition)}</td>` +
-      `<td class="grade"><span class="gr">${esc(f.Grade)}</span></td>` +
-      `<td class="ha"><span class="loc ${locKey(f.Loc)}">${esc(f.Loc)}</span></td>` +
-      `<td class="ground">${esc(f.Ground)}<span class="mcomp"> &middot; ${esc(f.Competition)}</span></td><td class="comp">${esc(f.Competition)}</td>` +
-      `<td class="ref">${f.Referee ? `<span class="mref">Referee: </span>${esc(f.Referee)}` : ""}</td></tr>`;
-  }).join("");
-  const m = document.getElementById("msg");
-  m.className = "msg";
-  m.textContent = `${list.length} fixture${list.length === 1 ? "" : "s"}` + (nextIdx >= 0 ? " · next match highlighted" : "");
+// One shape for both views, so the rows are drawn the same way
+function fromTeam(m){
+  const [home, away] = m.is_home ? [m.score_for, m.score_against] : [m.score_against, m.score_for];
+  return { ...m, date: toDate(m.match_date), home, away,
+    title: esc(nameOf(m.opponent_name)), loc: m.is_home ? "Home" : "Away",
+    result: { won: "Win", lost: "Loss", drawn: "Draw" }[m.outcome] || "",
+    conceded: m.is_conceded ? "conceded" : "" };
+}
+function fromMatch(m){
+  return { ...m, date: toDate(m.match_date), home: m.home_score, away: m.away_score,
+    title: `${esc(nameOf(m.home_team_name))} <span class="v">v</span> ${esc(nameOf(m.away_team_name))}`, loc: "", result: "",
+    conceded: m.conceded_by ? `${nameOf(m.conceded_by === "home" ? m.home_team_name : m.away_team_name)} conceded` : "" };
+}
+// When a club has more than one team in a grade, say which one is playing
+function markTeams(list){
+  const names = {};
+  list.forEach(m => (names[m.grade_name] ??= new Set()).add(m.team_name));
+  list.forEach(m => { if (names[m.grade_name].size > 1) m.side = m.team_name; });
+  return list;
 }
 
-function render(){ renderList(); }
-
-function buildPills(){
-  const grades = sortGrades(new Set(fixtures.map(f => f.Grade)));
-  selected = new Set((store.get("fxGrades") || []).filter(g => grades.includes(g)));
-  const box = document.getElementById("pills");
-  box.innerHTML = `<button class="pill" data-g="">All</button>` +
-    grades.map(g => `<button class="pill" data-g="${esc(g)}">${esc(g)}</button>`).join("");
-  const sync = () => box.querySelectorAll(".pill").forEach(p =>
-    p.setAttribute("aria-pressed", p.dataset.g === "" ? selected.size === 0 : selected.has(p.dataset.g)));
-  box.querySelectorAll(".pill").forEach(p => p.addEventListener("click", () => {
-    const g = p.dataset.g;
-    if (g === "") selected.clear();                       // All resets the filter
-    else if (selected.has(g)) selected.delete(g);         // tap again to remove
-    else selected.add(g);
-    store.set("fxGrades", [...selected]);
-    sync(); render();
-  }));
-  sync();
-}
-
-fresh("data/fixtures-all.json")
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(data => {
-    fixtures = data.map(f => ({...f, date: toDate(f.Date)})).sort(byDateThenGrade(1));   // oldest first, then by grade
-    buildPills(); render();
-  })
-  .catch(() => {
-    const m = document.getElementById("msg");
-    m.className = "msg err";
-    m.textContent = "Couldn't load data/fixtures-all.json. Keep it in the data folder next to this page and open the page from its web address, not from a local file.";
-  });
-
-// Results
-let results = [], resSel = new Set();
-const resultOf = r => {
-  if (r.Result) return String(r.Result).trim().charAt(0).toUpperCase();
-  if (r.For != null && r.Against != null && r.For !== "" && r.Against !== "") {
-    const a = Number(r.For), b = Number(r.Against);
-    if (!isNaN(a) && !isNaN(b)) return a > b ? "W" : a < b ? "L" : "D";
-  }
-  return "";
+const visible = list => {
+  if (everyClub()) return list;                    // already loaded for one grade
+  const on = grades().filter(g => picked.has(g));
+  return on.length ? list.filter(x => on.includes(x.grade_name)) : list;
 };
-const scoreOf = r => r.Score ?? (r.For != null && r.Against != null ? `${r.For}-${r.Against}` : "");
+const grades = () => everyClub() ? allGrades
+  : [...new Set([...matches, ...leagues].map(x => x.grade_name))].filter(Boolean).sort(byGrade);
+
+function renderPills(){
+  const list = grades(), all = everyClub();
+  const on = all ? [oneGrade] : list.filter(g => picked.has(g));
+  $("pills").innerHTML = (all ? "" : `<button class="pill" data-g="" aria-pressed="${!on.length}">All</button>`) +
+    list.map(g => `<button class="pill" data-g="${esc(g)}" aria-pressed="${on.includes(g)}">${esc(g)}</button>`).join("");
+}
+$("pills").addEventListener("click", e => {
+  const b = e.target.closest(".pill");
+  if (!b) return;
+  const g = b.dataset.g;
+  if (everyClub()) { oneGrade = g; load(); }
+  else {
+    if (g === "") picked.clear();                  // All resets the filter
+    else if (!picked.delete(g)) picked.add(g);     // tap again to remove
+    store.set("grades", [...picked]);
+    render();
+  }
+  [...$("pills").children].find(p => p.dataset.g === g)?.focus();   // the buttons were redrawn
+});
+
+function say(id, text, err){ $(id).className = err ? "msg err" : "msg"; $(id).textContent = text; }
+
+function renderFixtures(){
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const list = visible(matches).filter(m => !m.is_played);
+  const group = m => !m.date ? 1 : m.date >= today ? 0 : 2;   // upcoming, then undated, then no result yet
+  list.sort((a, b) => group(a) - group(b) || (group(a) === 2 ? b.date - a.date : a.date - b.date) ||
+    byGrade(a.grade_name, b.grade_name) || String(a.match_time).localeCompare(String(b.match_time)));
+  const next = !everyClub() && list[0] && group(list[0]) === 0 ? list[0] : null;
+  $("rows").innerHTML = list.map(m => {
+    const past = group(m) === 2, time = fmtTime(m.match_time), comp = esc([m.competition_name, m.side].filter(Boolean).join(" · "));
+    return `<tr class="${m.loc === "Away" ? "away" : ""} ${past ? "past" : m === next ? "next" : ""}">` +
+      `<td class="date">${fmtDate(m.date)}${m.date && time ? `, ${time}` : ""}${past ? `<span class="note"> · no result yet</span>` : ""}</td><td class="opp">${m.title}</td>` +
+      `<td class="grade"><span class="gr">${esc(m.grade_name)}</span></td>` +
+      `<td class="ha"><span class="loc ${m.loc.charAt(0)}">${m.loc}</span></td>` +
+      `<td class="ground">${esc(m.venue)}<span class="mcomp">${m.venue ? " &middot; " : ""}${comp}</span></td><td class="comp">${comp}</td>` +
+      `<td class="ref">${m.referee ? `<span class="mref">Referee: </span>${esc(m.referee)}` : ""}</td></tr>`;
+  }).join("");
+  say("msg", list.length ? plural(list.length, "fixture") + (next ? " · next match highlighted" : "") : "No fixtures to show.");
+}
 
 function renderResults(){
-  const list = results.filter(r => resSel.size === 0 || resSel.has(r.Grade));
-  document.getElementById("resRows").innerHTML = list.map(r => {
-    const res = resultOf(r), sc = scoreOf(r);
-    const win = String(r.Result ?? "").trim().toLowerCase() === "win";
-    return `<tr class="res ${esc(res)}${win ? " win" : ""}"><td class="date">${r.date ? fmt(r.date) : esc(r.Date)}</td><td class="opp">${esc(r.Opposition)}</td>` +
-      `<td class="score">${esc(r.Score)}</td>` +      
-      `<td class="gameresult">${esc(r.Result)}</td>` +      
-      `<td class="ha"><span class="loc ${locKey(r.Loc)}">${esc(r.Loc)}</span></td>` +
-      `<td class="comp">${esc(r.Competition)}</td><td class="grade"><span class="gr">${esc(r.Grade)}</span></td></tr>`;
+  const list = visible(matches).filter(m => m.is_played)
+    .sort((a, b) => (b.date || 0) - (a.date || 0) || byGrade(a.grade_name, b.grade_name));   // newest first
+  $("resRows").innerHTML = list.map(m => {
+    const comp = [m.competition_name, m.side, everyClub() && m.conceded].filter(Boolean).join(" · ");
+    return `<tr class="res ${m.result.charAt(0)}${m.result === "Win" ? " win" : ""}"><td class="date">${fmtDate(m.date)}</td><td class="opp">${m.title}</td>` +
+      `<td class="score">${m.home == null || m.away == null ? "–" : `${m.home}:${m.away}`}</td>` +
+      `<td class="gameresult">${m.result ? `<span class="gr ${m.result.toLowerCase()}">${m.result}</span>` : ""}${m.conceded ? ` (${esc(m.conceded)})` : ""}</td>` +
+      `<td class="ha"><span class="loc ${m.loc.charAt(0)}">${m.loc}</span></td>` +
+      `<td class="comp">${esc(comp)}</td><td class="grade"><span class="gr">${esc(m.grade_name)}</span></td></tr>`;
   }).join("");
-  const m = document.getElementById("resMsg");
-  m.className = "msg";
-  m.textContent = `${list.length} result${list.length === 1 ? "" : "s"}`;
+  say("resMsg", list.length ? `${plural(list.length, "result")} · home score first` : "No results to show.");
 }
 
-function buildResPills(){
-  const grades = sortGrades(new Set(results.map(r => r.Grade)));
-  resSel = new Set((store.get("resGrades") || []).filter(g => grades.includes(g)));
-  const box = document.getElementById("resPills");
-  box.innerHTML = `<button class="pill" data-g="">All</button>` +
-    grades.map(g => `<button class="pill" data-g="${esc(g)}">${esc(g)}</button>`).join("");
-  const sync = () => box.querySelectorAll(".pill").forEach(p =>
-    p.setAttribute("aria-pressed", p.dataset.g === "" ? resSel.size === 0 : resSel.has(p.dataset.g)));
-  box.querySelectorAll(".pill").forEach(p => p.addEventListener("click", () => {
-    const g = p.dataset.g;
-    if (g === "") resSel.clear();
-    else if (resSel.has(g)) resSel.delete(g);
-    else resSel.add(g);
-    store.set("resGrades", [...resSel]);
-    sync(); renderResults();
-  }));
-  sync();
+function renderTables(){
+  const comps = new Map();
+  visible(leagues).forEach(t => comps.set(t.competition_id, [...(comps.get(t.competition_id) || []), t]));
+  const list = [...comps.values()].sort((a, b) => byGrade(a[0].grade_name, b[0].grade_name) || a[0].competition_name.localeCompare(b[0].competition_name));
+  const signed = n => n == null ? "" : (n > 0 ? "+" : "") + n;
+  $("leagues").innerHTML = list.map(rows =>
+    `<div class="leaguebox"><h3>${esc(rows[0].competition_name)} <span class="gr">${esc(rows[0].grade_name)}</span></h3><table class="league">` +
+    `<thead><tr><th>Pos</th><th class="team">Team</th><th>P</th><th>W</th><th>L</th><th>D</th><th>PD</th><th>Points</th></tr></thead><tbody>` +
+    rows.sort((a, b) => a.position - b.position).map(t =>
+      `<tr class="${t.club_name === $("club").value ? "own" : ""}"><td class="pos">${esc(t.position)}</td><td class="team">${esc(nameOf(t.team_name))}</td>` +
+      `<td>${esc(t.played)}</td><td>${esc(t.won)}</td><td>${esc(t.lost)}</td><td>${esc(t.drawn)}</td><td>${signed(t.points_diff)}</td><td class="pts">${esc(t.points)}</td></tr>`).join("") +
+    `</tbody></table></div>`).join("");
+  say("tabMsg", list.length ? plural(list.length, "table") : "No league tables to show.");
 }
 
-fresh("data/results-all.json")
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(data => {
-    results = data.map(r => ({...r, date: r.Date ? toDate(r.Date) : null}))
-                  .sort(byDateThenGrade(-1));   // newest first, then by grade
-    buildResPills(); renderResults();
-  })
-  .catch(() => {
-    const m = document.getElementById("resMsg");
-    m.className = "msg err";
-    m.textContent = "Couldn't load data/results.json. Keep it in the data folder next to this page and open the page from its web address, not from a local file.";
-  });
+function render(){
+  document.querySelector("main").classList.toggle("all", everyClub());
+  document.querySelectorAll("th.opp").forEach(th => th.textContent = everyClub() ? "Match" : "Opposition");
+  renderPills(); renderFixtures(); renderResults(); renderTables();
+}
 
-// AIL Table: rows in the same order as data/table_ail.json; Pos is the row's place in the file
-const pd = v => { const n = Number(v); return v === "" || v == null || isNaN(n) ? esc(v) : (n > 0 ? "+" : "") + n; };
-fresh("data/table_ail.json")
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(data => {
-    document.getElementById("ailRows").innerHTML = data.map((t, i) =>
-      `<tr><td class="pos">${i + 1}</td><td class="team">${esc(t.team)}</td><td>${esc(t.played)}</td><td>${esc(t.gameswon)}</td>` +
-      `<td>${esc(t.gameslost)}</td><td>${esc(t.gamesdraw)}</td><td>${pd(t.pointsdifference)}</td>` +
-      `<td class="pts">${esc(t.points)}</td></tr>`).join("");
-    document.getElementById("ailMsg").textContent = `${data.length} team${data.length === 1 ? "" : "s"}`;
-  })
-  .catch(() => {
-    const m = document.getElementById("ailMsg");
-    m.className = "msg err";
-    m.textContent = "Couldn't load data/table_ail.json. Keep it in the data folder next to this page and open the page from its web address, not from a local file.";
-  });
-
-// Last GitHub Actions run, shown under the page heading.
-// Set GH_REPO to "owner/repo". If left blank, it is worked out from a username.github.io/repo address.
-// Set GH_WORKFLOW to the workflow's file name (e.g. "update-data.yml"); if blank, the latest run of any
-// workflow is shown, ignoring GitHub's own "pages build and deployment" runs.
-// Works for public repositories only (no token is needed or should ever be put in this page).
-const GH_REPO = "highfieldu21/highfieldu21.github.io";
-const GH_WORKFLOW = "update-fixtures.yml";
-(function lastRun(){
-  let repo = GH_REPO;
-  if (!repo && location.hostname.endsWith(".github.io")) {
-    const user = location.hostname.split(".")[0], first = location.pathname.split("/")[1];
-    repo = `${user}/${first || location.hostname}`;
+let latest = 0;                        // ignores an older answer that arrives after a newer choice
+async function load(){
+  const turn = ++latest, club = $("club").value, season = `eq.${$("season").value}`;
+  matches = []; leagues = [];
+  render();
+  say("msg", "Loading fixtures…"); say("resMsg", "Loading results…"); say("tabMsg", "Loading tables…");
+  try {
+    let m, t;
+    if (club === ALL) {
+      const by = { season, grade_name: `eq.${oneGrade}` };
+      [m, t] = await Promise.all([
+        get("match", { select: "*", ...by, order: "match_id" }),
+        get("league_table", { select: "*", ...by, order: "competition_id,team_id" })]);
+      m = m.map(fromMatch);
+    } else {
+      const by = { season, club_name: `eq.${club}` };
+      [m, t] = await Promise.all([
+        get("team_match", { select: "*", ...by, order: "match_id,is_home.desc" }),
+        get("league_table", { select: "competition_id", ...by, order: "competition_id,team_id" })
+          .then(own => own.length ? get("league_table",
+            { select: "*", competition_id: `in.(${[...new Set(own.map(x => x.competition_id))]})`, order: "competition_id,team_id" }) : [])]);
+      // Two teams of the same club playing each other come back twice: keep the home side's row
+      m = markTeams(m.filter((x, i) => !i || x.match_id !== m[i - 1].match_id).map(fromTeam));
+    }
+    if (turn !== latest) return;
+    matches = m; leagues = t;
+    render();
+  } catch (e) {
+    if (turn === latest) failed();
   }
-  if (!repo) return;
-  const url = GH_WORKFLOW
-    ? `https://api.github.com/repos/${repo}/actions/workflows/${encodeURIComponent(GH_WORKFLOW)}/runs?per_page=1`
-    : `https://api.github.com/repos/${repo}/actions/runs?per_page=10`;
-  fetch(url, { headers: { Accept: "application/vnd.github+json" } })
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(data => {
-      const run = (data.workflow_runs || []).find(w => GH_WORKFLOW || w.name !== "pages build and deployment");
-      if (!run) return;
-      const when = new Date(run.run_started_at || run.created_at).toLocaleString("en-IE",
-        { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-      let label, cls;
-      if (run.status !== "completed") { label = run.status === "in_progress" ? "Running now" : "Queued"; cls = "busy"; }
-      else if (run.conclusion === "success") { label = "Success"; cls = "ok"; }
-      else { label = ({ failure: "Failed", cancelled: "Cancelled", timed_out: "Timed out", skipped: "Skipped" })[run.conclusion] || run.conclusion || "Unknown"; cls = "fail"; }
-      const box = document.getElementById("runinfo");
-      box.classList.add(cls);
-      document.getElementById("runtext").innerHTML =
-        `Data last updated ${esc(when)} &middot; <a href="${esc(run.html_url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
-      box.hidden = false;
-    })
-    .catch(() => {});   // if GitHub can't be reached (or the repo is private) the line simply stays hidden
+}
+function failed(){
+  ["msg", "resMsg", "tabMsg"].forEach(id => say(id, "Couldn't load the data. Check your connection and refresh the page.", true));
+}
+
+$("club").addEventListener("change", load);
+$("season").addEventListener("change", load);
+
+(async function begin(){
+  try {
+    const [seasons, clubRows, gradeRows] = await Promise.all([
+      get("season", { select: "season,is_current", order: "season.desc" }),
+      get("club", { select: "club_name", order: "club_name" }),
+      get("grade", { select: "grade_name", order: "grade_name" })]);
+    $("season").innerHTML = seasons.map(s => `<option${s.is_current ? " selected" : ""}>${esc(s.season)}</option>`).join("");
+    const clubs = clubRows.map(c => c.club_name).filter(c => c !== HOME_CLUB).sort((a, b) => a.localeCompare(b, "en"));
+    $("club").innerHTML = `<option>${HOME_CLUB}</option><option value="${ALL}">All clubs, by grade</option><optgroup label="Other clubs">` +
+      clubs.map(c => `<option>${esc(c)}</option>`).join("") + `</optgroup>`;
+    allGrades = gradeRows.map(g => g.grade_name).sort(byGrade);
+    load();
+  } catch (e) { failed(); }
 })();
+
+// When a match last changed in the database, shown under the page heading
+fetch(`${API}last_change?select=changed_at`, { headers: HEADERS })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(([m]) => {
+    if (!m?.changed_at) return;
+    $("runtext").textContent = "Data last changed " + new Date(m.changed_at).toLocaleString("en-IE",
+      { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Europe/Dublin" });
+    $("runinfo").hidden = false;
+  })
+  .catch(() => {});   // the line simply stays hidden
 </script>
 </body>
 </html>
