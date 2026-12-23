@@ -180,6 +180,14 @@ main.all .ha,main.all .gameresult{display:none!important}
   .pills::-webkit-scrollbar{display:none}
   .pill{padding:0 16px}
 }
+/* Fixtures: one heading for each day */
+#fixtures tr.day{display:block;background:none;border:0;border-radius:0;padding:10px 2px 6px;margin:0}
+#fixtures tr.day th{display:block;padding:0;border:0;background:none;color:var(--green);text-align:left;font-size:16px;font-weight:700}
+#fixtures tr.day .count{font-weight:400;font-size:13px;color:var(--muted)}
+@media (min-width:720px){
+  #fixtures tr.day{display:table-row}
+  #fixtures tr.day th{display:table-cell;padding:14px 14px 8px;background:var(--bg);border-bottom:1px solid var(--line)}
+}
 </style>
 </head>
 <body>
@@ -210,7 +218,7 @@ main.all .ha,main.all .gameresult{display:none!important}
   <section id="fixtures">
     <h2>Fixtures</h2>
     <table>
-      <thead><tr><th>Date</th><th class="opp">Opposition</th><th>Grade</th><th class="ha">H/A</th><th>Ground</th><th>Competition</th><th>Referee</th></tr></thead>
+      <thead><tr><th>Time</th><th class="opp">Opposition</th><th>Grade</th><th class="ha">H/A</th><th>Ground</th><th>Competition</th><th>Referee</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
     <p class="msg" id="msg" role="status">Loading fixtures…</p>
@@ -269,6 +277,7 @@ const byGrade = (a, b) => gradeRank(a) - gradeRank(b) || String(b ?? "").localeC
 
 const toDate = s => { if (!s) return null; const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
 const fmtDate = d => d ? d.toLocaleDateString("en-IE", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : "Date to be confirmed";
+const fmtDay = d => d ? d.toLocaleDateString("en-IE", { weekday: "short", day: "numeric", month: "short" }).replace(",", "") : "Date to be confirmed";
 const fmtTime = t => {                 // "14:30:00" -> "2:30 PM"
   if (!t) return "";
   const [h, m] = t.split(":").map(Number);
@@ -356,10 +365,14 @@ function renderFixtures(){
   list.sort((a, b) => group(a) - group(b) || (group(a) === 2 ? b.date - a.date : a.date - b.date) ||
     byGrade(a.grade_name, b.grade_name) || String(a.match_time).localeCompare(String(b.match_time)));
   const next = !everyClub() && list[0] && group(list[0]) === 0 ? list[0] : null;
-  $("rows").innerHTML = list.map(m => {
+  const perDay = {};
+  list.forEach(m => perDay[m.match_date] = (perDay[m.match_date] || 0) + 1);
+  $("rows").innerHTML = list.map((m, i) => {
+    const day = i && list[i - 1].match_date === m.match_date ? "" : `<tr class="day"><th colspan="7" scope="rowgroup">${fmtDay(m.date)} ` +
+      `<span class="count">· ${perDay[m.match_date]} ${perDay[m.match_date] === 1 ? "match" : "matches"}</span></th></tr>`;
     const past = group(m) === 2, time = fmtTime(m.match_time), comp = esc([m.competition_name, m.side].filter(Boolean).join(" · "));
-    return `<tr class="${m.loc === "Away" ? "away" : ""} ${past ? "past" : m === next ? "next" : ""}">` +
-      `<td class="date">${fmtDate(m.date)}${m.date && time ? `, ${time}` : ""}${past ? `<span class="note"> · no result yet</span>` : ""}</td><td class="opp">${m.title}</td>` +
+    return day + `<tr class="${m.loc === "Away" ? "away" : ""} ${past ? "past" : m === next ? "next" : ""}">` +
+      `<td class="date">${time || "Time to be confirmed"}${past ? `<span class="note"> · no result yet</span>` : ""}</td><td class="opp">${m.title}</td>` +
       `<td class="grade"><span class="gr">${esc(m.grade_name)}</span></td>` +
       `<td class="ha"><span class="loc ${m.loc.charAt(0)}">${m.loc}</span></td>` +
       `<td class="ground">${esc(m.venue)}<span class="mcomp">${m.venue ? " &middot; " : ""}${comp}</span></td><td class="comp">${comp}</td>` +
