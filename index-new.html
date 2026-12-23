@@ -153,6 +153,10 @@ tr.res.W{border-left-color:#1d7a3a}tr.res.L{border-left-color:#b03a2e}tr.res.D{b
   background:#fff;border:1.5px solid var(--green);border-radius:10px}
 .pickers select:focus-visible,.pill:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 td.opp .v{font-weight:400;color:var(--muted)}
+/* Win, loss and draw badges, shaped like the grade badge */
+.gr.win{background:#1d7a3a;color:#fff}
+.gr.loss{background:#b03a2e;color:#fff}
+.gr.draw{background:#f5b335;color:#3a2a00}
 /* With every club showing there is no home or away side to mark */
 main.all .ha,main.all .gameresult{display:none!important}
 @media (max-width:719.98px){
@@ -352,7 +356,7 @@ function renderResults(){
     const comp = [m.competition_name, m.side, everyClub() && m.conceded].filter(Boolean).join(" · ");
     return `<tr class="res ${m.result.charAt(0)}${m.result === "Win" ? " win" : ""}"><td class="date">${fmtDate(m.date)}</td><td class="opp">${m.title}</td>` +
       `<td class="score">${m.home == null || m.away == null ? "–" : `${m.home}:${m.away}`}</td>` +
-      `<td class="gameresult">${m.result}${m.conceded ? ` (${esc(m.conceded)})` : ""}</td>` +
+      `<td class="gameresult">${m.result ? `<span class="gr ${m.result.toLowerCase()}">${m.result}</span>` : ""}${m.conceded ? ` (${esc(m.conceded)})` : ""}</td>` +
       `<td class="ha"><span class="loc ${m.loc.charAt(0)}">${m.loc}</span></td>` +
       `<td class="comp">${esc(comp)}</td><td class="grade"><span class="gr">${esc(m.grade_name)}</span></td></tr>`;
   }).join("");
