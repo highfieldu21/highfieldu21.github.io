@@ -1,35 +1,8 @@
 [
   {
-    "Date": "05/12/2026",
-    "Opposition": "Garryowen FC",
-    "Referee": "",
-    "Competition": "Energia All-Ireland League 1B 26/27",
-    "Ground": "Dooradoyle",
-    "Loc": "Away",
-    "Grade": "Senior"
-  },
-  {
-    "Date": "12/12/2026",
-    "Opposition": "Naas RFC",
-    "Referee": "Christopher Lough",
-    "Competition": "Energia All-Ireland League 1B 26/27",
-    "Ground": "Woodleigh Park",
-    "Loc": "Home",
-    "Grade": "Senior"
-  },
-  {
-    "Date": "19/12/2026",
-    "Opposition": "University College Cork Rugby",
-    "Referee": "Andrew Cole",
-    "Competition": "Energia All-Ireland League 1B 26/27",
-    "Ground": "Woodleigh Park",
-    "Loc": "Home",
-    "Grade": "Senior"
-  },
-  {
     "Date": "09/01/2027",
     "Opposition": "Naas RFC",
-    "Referee": "",
+    "Referee": "Ross Whitfield",
     "Competition": "Energia All-Ireland League 1B 26/27",
     "Ground": "Forenaughts",
     "Loc": "Away",
@@ -38,7 +11,7 @@
   {
     "Date": "16/01/2027",
     "Opposition": "Garryowen FC",
-    "Referee": "",
+    "Referee": "Rob McGreer",
     "Competition": "Energia All-Ireland League 1B 26/27",
     "Ground": "Woodleigh Park",
     "Loc": "Home",
@@ -56,7 +29,7 @@
   {
     "Date": "06/02/2027",
     "Opposition": "Blackrock College RFC",
-    "Referee": "",
+    "Referee": "Andrew Fogarty",
     "Competition": "Energia All-Ireland League 1B 26/27",
     "Ground": "Woodleigh Park",
     "Loc": "Home",

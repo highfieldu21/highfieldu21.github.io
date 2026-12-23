@@ -1,5 +1,35 @@
 [
   {
+    "Date": "19/12/2026",
+    "Competition": "Energia All-Ireland League 1B 26/27",
+    "Grade": "Senior",
+    "Referee": "Andrew Cole",
+    "Opposition": "University College Cork Rugby",
+    "Loc": "Home",
+    "Result": "Win",
+    "Score": "28:23"
+  },
+  {
+    "Date": "12/12/2026",
+    "Competition": "Energia All-Ireland League 1B 26/27",
+    "Grade": "Senior",
+    "Referee": "Christopher Lough",
+    "Opposition": "Naas RFC",
+    "Loc": "Home",
+    "Result": "Loss",
+    "Score": "7:36"
+  },
+  {
+    "Date": "05/12/2026",
+    "Competition": "Energia All-Ireland League 1B 26/27",
+    "Grade": "Senior",
+    "Referee": "",
+    "Opposition": "Garryowen FC",
+    "Loc": "Away",
+    "Result": "Loss",
+    "Score": "17:14"
+  },
+  {
     "Date": "28/11/2026",
     "Competition": "Energia All-Ireland League 1B 26/27",
     "Grade": "Senior",
@@ -33,7 +63,7 @@
     "Date": "10/10/2026",
     "Competition": "Energia All-Ireland League 1B 26/27",
     "Grade": "Senior",
-    "Referee": "Tomas OSullivan",
+    "Referee": "Tomas O'Sullivan",
     "Opposition": "Dublin University FC",
     "Loc": "Home",
     "Result": "Win",
