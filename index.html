@@ -164,6 +164,22 @@ main.all .ha,main.all .gameresult{display:none!important}
   tr.res td.grade{grid-column:2;grid-row:3}
 }
 @media (min-width:720px){.pickers label.club{flex:0 0 340px} td.date .note{display:block;font-size:13px;font-weight:400}}
+/* Phones: slim banner and one swipeable row of grades, so matches start higher up the screen */
+@media (max-width:719.98px){
+  .hero{padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;text-align:left}
+  .hero .wrap{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
+  .hero .crest{width:52px;height:52px;margin:0;grid-row:1/4}
+  .hero h1{margin:0;font-size:20px}
+  .hero h2a{margin:0;font-size:15px}
+  .hero .herosub{display:none}
+  .hero .runinfo{margin:2px 0 0;justify-content:flex-start;flex-wrap:nowrap}
+  main{padding-top:10px}
+  main h2{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}   /* the tab bar already names the section; still read aloud */
+  .pickers{margin-bottom:8px}
+  .pills{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px 8px;padding:4px 14px;scroll-padding:0 40px;scrollbar-width:none}
+  .pills::-webkit-scrollbar{display:none}
+  .pill{padding:0 16px}
+}
 </style>
 </head>
 <body>
@@ -313,6 +329,9 @@ function renderPills(){
   const on = all ? [oneGrade] : list.filter(g => picked.has(g));
   $("pills").innerHTML = (all ? "" : `<button class="pill" data-g="" aria-pressed="${!on.length}">All</button>`) +
     list.map(g => `<button class="pill" data-g="${esc(g)}" aria-pressed="${on.includes(g)}">${esc(g)}</button>`).join("");
+  // On phones the grades are one swipeable row: bring the chosen one into view
+  const row = $("pills"), first = row.querySelector('[aria-pressed="true"]');
+  if (first && !row.contains(document.activeElement)) row.scrollLeft = first.offsetLeft - row.offsetLeft - 40;
 }
 $("pills").addEventListener("click", e => {
   const b = e.target.closest(".pill");
