@@ -1,0 +1,17 @@
+{
+  "id": "/test/",
+  "name": "Highfield RFC (test)",
+  "short_name": "Highfield test",
+  "description": "Highfield RFC fixtures, results and league tables",
+  "lang": "en-IE",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0A3D1D",
+  "theme_color": "#0A3D1D",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
