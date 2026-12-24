@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A3D1D">
 <title>Highfield RFC fixtures and results</title>
-<link rel="icon" type="image/jpeg" href="Highfield%20Crest%20160%20x%20160.jpg">
-<link rel="apple-touch-icon" href="Highfield%20Crest%20160%20x%20160.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Highfield">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 /* Mobile first: base styles are for phones, wider screens are added at the bottom */
 :root{--green:#0A3D1D;--gold:#c9a227;--bg:#f3f5f1;--card:#fff;--ink:#17261c;--muted:#5d6b61;--line:#dde4dc;--bar:64px}
@@ -180,6 +182,11 @@ main.all .ha,main.all .gameresult{display:none!important}
   .pills::-webkit-scrollbar{display:none}
   .pill{padding:0 16px}
 }
+/* Shown when the latest data couldn't be loaded */
+.stale{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:6px 6px 6px 14px;
+  background:#fff6dc;border:1px solid var(--gold);border-radius:10px;font-size:14px}
+.stale[hidden]{display:none}
+.stale button{flex:0 0 auto;min-height:44px;padding:0 14px;border:0;border-radius:8px;background:var(--green);color:#fff;font:inherit;font-weight:600;cursor:pointer}
 /* Fixtures: one heading for each day */
 #fixtures tr.day{display:block;background:none;border:0;border-radius:0;padding:10px 2px 6px;margin:0}
 #fixtures tr.day th{display:block;padding:0;border:0;background:none;color:var(--green);text-align:left;font-size:16px;font-weight:700}
@@ -209,6 +216,7 @@ main.all .ha,main.all .gameresult{display:none!important}
 </div>
 
 <main>
+  <div class="stale" id="stale" role="status" hidden><span id="staleText"></span><button type="button" id="retry">Try again</button></div>
   <div class="pickers">
     <label class="club">Club<select id="club"><option>Highfield RFC</option></select></label>
     <label class="season">Season<select id="season"></select></label>
@@ -250,11 +258,47 @@ const HOME_CLUB = "Highfield RFC";
 const ALL = "*";                       // value of "All clubs" in the club picker
 const PAGE = 1000;                     // the most rows Supabase returns at once
 
+const SAVED = "hrfc-data";              // the last loaded data, kept on this device for when there is no signal
+const SAVED_MAX = 40;                  // how many answers to keep; the oldest go first
+const WAIT = 5000;                     // on a weak signal, use the saved copy after this many milliseconds
+let weak = false;                      // the last request failed: wait only a second for the next ones
+
+// The latest rows, or the saved copy when they can't be loaded. A saved copy carries the time it was saved in "savedAt".
 async function get(path, params){
+  const key = `${API}${path}?${new URLSearchParams(params)}`;
+  const saved = await readSaved(key);
+  try {
+    const rows = await getLive(path, params, saved && (weak ? 1000 : WAIT));
+    weak = false;
+    save(key, rows);
+    return rows;
+  } catch (e) {
+    weak = true;
+    if (!saved) throw e;
+    return Object.assign(saved.rows, { savedAt: saved.at });
+  }
+}
+async function readSaved(key){
+  try { return await (await (await caches.open(SAVED)).match(key))?.json(); } catch (e) { return undefined; }
+}
+async function save(key, rows){
+  try {
+    const cache = await caches.open(SAVED);
+    await cache.put(key, new Response(JSON.stringify({ at: Date.now(), rows })));
+    const keys = await cache.keys();
+    await Promise.all(keys.slice(0, -SAVED_MAX).map(k => cache.delete(k)));
+  } catch (e) {}                       // storage blocked or full: the page works as before, without a saved copy
+}
+async function getLive(path, params, wait){
+  const stop = new AbortController();
+  const timer = wait && setTimeout(() => stop.abort(), wait);
+  try { return await getPages(path, params, stop.signal); } finally { clearTimeout(timer); }
+}
+async function getPages(path, params, signal){
   const rows = [];
   for (let offset = 0; ; offset += PAGE) {
     const q = new URLSearchParams({ ...params, limit: PAGE, offset });
-    const r = await fetch(`${API}${path}?${q}`, { headers: HEADERS });
+    const r = await fetch(`${API}${path}?${q}`, { headers: HEADERS, signal });
     if (!r.ok) throw new Error(`${path}: ${r.status}`);
     const page = await r.json();
     rows.push(...page);
@@ -283,6 +327,8 @@ const fmtTime = t => {                 // "14:30:00" -> "2:30 PM"
   const [h, m] = t.split(":").map(Number);
   return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
 };
+const fmtMoment = t => new Date(t).toLocaleString("en-IE",
+  { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Europe/Dublin" });
 const nameOf = n => String(n ?? "").trim() || "To be confirmed";
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
@@ -417,18 +463,23 @@ function render(){
 }
 
 let latest = 0;                        // ignores an older answer that arrives after a newer choice
-async function load(){
+let loadedAt = 0;                      // when the data on screen was last asked for
+async function load(quiet){            // quiet: keep the matches on screen until the new ones arrive
+  loadedAt = Date.now();
   const turn = ++latest, club = $("club").value, season = `eq.${$("season").value}`;
-  matches = []; leagues = [];
-  render();
-  say("msg", "Loading fixtures…"); say("resMsg", "Loading results…"); say("tabMsg", "Loading tables…");
+  if (!quiet) {
+    matches = []; leagues = [];
+    render();
+    say("msg", "Loading fixtures…"); say("resMsg", "Loading results…"); say("tabMsg", "Loading tables…");
+  }
   try {
-    let m, t;
+    let m, t, savedAt;
     if (club === ALL) {
       const by = { season, grade_name: `eq.${oneGrade}` };
       [m, t] = await Promise.all([
         get("match", { select: "*", ...by, order: "match_id" }),
         get("league_table", { select: "*", ...by, order: "competition_id,team_id" })]);
+      savedAt = m.savedAt || t.savedAt;
       m = m.map(fromMatch);
     } else {
       const by = { season, club_name: `eq.${club}` };
@@ -437,24 +488,30 @@ async function load(){
         get("league_table", { select: "competition_id", ...by, order: "competition_id,team_id" })
           .then(own => own.length ? get("league_table",
             { select: "*", competition_id: `in.(${[...new Set(own.map(x => x.competition_id))]})`, order: "competition_id,team_id" }) : [])]);
+      savedAt = m.savedAt || t.savedAt;
       // Two teams of the same club playing each other come back twice: keep the home side's row
       m = markTeams(m.filter((x, i) => !i || x.match_id !== m[i - 1].match_id).map(fromTeam));
     }
     if (turn !== latest) return;
     matches = m; leagues = t;
     render();
+    stale(savedAt && `Couldn't get the latest. Showing what was saved ${fmtMoment(savedAt)}`);
   } catch (e) {
-    if (turn === latest) failed();
+    if (turn === latest) failed(quiet);
   }
 }
-function failed(){
-  ["msg", "resMsg", "tabMsg"].forEach(id => say(id, "Couldn't load the data. Check your connection and refresh the page.", true));
+function stale(text){ $("stale").hidden = !text; $("staleText").textContent = text || ""; }
+function failed(quiet){
+  stale("Couldn't load the data. Check your connection.");
+  if (!quiet) ["msg", "resMsg", "tabMsg"].forEach(id => say(id, "Nothing saved on this device to show.", true));
 }
 
-$("club").addEventListener("change", load);
-$("season").addEventListener("change", load);
+$("club").addEventListener("change", () => load());
+$("season").addEventListener("change", () => load());
 
-(async function begin(){
+let ready = false;                     // true once the club and season lists are filled
+async function begin(){
+  loadedAt = Date.now();
   try {
     const [seasons, clubRows, gradeRows] = await Promise.all([
       get("season", { select: "season,is_current", order: "season.desc" }),
@@ -465,20 +522,38 @@ $("season").addEventListener("change", load);
     $("club").innerHTML = `<option>${HOME_CLUB}</option><option value="${ALL}">All clubs, by grade</option><optgroup label="Other clubs">` +
       clubs.map(c => `<option>${esc(c)}</option>`).join("") + `</optgroup>`;
     allGrades = gradeRows.map(g => g.grade_name).sort(byGrade);
+    ready = true;
     load();
   } catch (e) { failed(); }
-})();
+}
+
+// An app opened from the home screen has no refresh button, so it refreshes itself: when someone comes back to it
+// after a while, when the signal returns, or when they tap Try again
+const STALE_AFTER = 10 * 60 * 1000;
+function refresh(){ ready ? load(true) : begin(); showLastChange(); }
+$("retry").addEventListener("click", refresh);
+const retry = () => { if (!document.hidden && !$("stale").hidden) refresh(); };
+addEventListener("online", retry);
+setInterval(retry, 30 * 1000);         // phones don't always say when the signal is back
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && (!$("stale").hidden || Date.now() - loadedAt > STALE_AFTER)) refresh();
+});
 
 // When a match last changed in the database, shown under the page heading
-fetch(`${API}last_change?select=changed_at`, { headers: HEADERS })
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(([m]) => {
+async function showLastChange(){
+  try {
+    const [m] = await get("last_change", { select: "changed_at" });
     if (!m?.changed_at) return;
-    $("runtext").textContent = "Data last changed " + new Date(m.changed_at).toLocaleString("en-IE",
-      { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Europe/Dublin" });
+    $("runtext").textContent = "Data last changed " + fmtMoment(m.changed_at);
     $("runinfo").hidden = false;
-  })
-  .catch(() => {});   // the line simply stays hidden
+  } catch (e) {}                       // the line simply stays hidden
+}
+
+begin();
+showLastChange();
+
+// Keeps a copy of the page itself, so the app opens with no signal
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
 </html>
